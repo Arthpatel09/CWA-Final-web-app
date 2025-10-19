@@ -1,0 +1,314 @@
+/*
+ * Global stylesheet. This file defines a dark/light theme using CSS variables
+ * and provides styling for the header, footer, navigation and tab builder
+ * interfaces. Feel free to extend or modify these styles to better suit
+ * your personal aesthetic. The assignment only constrains inline CSS for
+ * the generated output, not for the development environment itself.
+ */
+
+/* Define colour variables for both themes. These are applied via the
+   data-theme attribute on the html element. */
+:root {
+  /* Updated colour palette using the provided colours. */
+  --background-light: #fff;
+  --text-light: #666;
+  --background-dark: #7d1416;
+  --text-dark: #fff;
+  --accent: #7d1416;
+}
+
+html[data-theme='light'] {
+  background-color: var(--background-light);
+  color: var(--text-light);
+}
+
+html[data-theme='dark'] {
+  background-color: var(--background-dark);
+  color: var(--text-dark);
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+header {
+  /* Use the accent colour for the header background with contrasting text */
+  background-color: var(--accent);
+  color: var(--text-dark);
+  padding: 0.5rem 1rem;
+  border-bottom: none;
+}
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.student-number {
+  font-weight: bold;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.theme-toggle {
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+}
+
+.menu-toggle {
+  padding: 0.5rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Inherit colour so icon lines use the current theme colour */
+  color: inherit;
+}
+
+/* Kebab menu icon (three vertical dots). Each dot is a pseudo element. */
+.kebab,
+.kebab::before,
+.kebab::after {
+  content: '';
+  display: block;
+  width: 4px;
+  height: 4px;
+  background: currentColor;
+  border-radius: 50%;
+  margin: 3px 0;
+}
+
+/* Provide structure and colour for the kebab button similar to the hamburger */
+.kebab-toggle {
+  padding: 0.5rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: inherit;
+}
+
+/* Theme-specific icon colours */
+html[data-theme='dark'] .menu-toggle,
+html[data-theme='dark'] .kebab-toggle {
+  color: var(--text-dark);
+}
+
+html[data-theme='light'] .menu-toggle,
+html[data-theme='light'] .kebab-toggle {
+  color: var(--text-light);
+}
+
+/* Hamburger icon consists of three lines. When open the lines rotate into
+   a cross. */
+.hamburger,
+.hamburger::before,
+.hamburger::after {
+  content: '';
+  display: block;
+  width: 22px;
+  height: 3px;
+  background: currentColor;
+  margin: 4px 0;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.hamburger.open {
+  transform: rotate(45deg);
+}
+
+.hamburger.open::before {
+  transform: rotate(-90deg) translateX(7px);
+}
+
+.hamburger.open::after {
+  opacity: 0;
+}
+
+nav.nav {
+  display: none;
+  flex-direction: column;
+  margin-top: 0.5rem;
+}
+
+nav.nav.open {
+  display: flex;
+}
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+nav li {
+  margin: 0.25rem 0;
+}
+
+nav button {
+  background: none;
+  border: none;
+  padding: 0.5rem 1rem;
+  font-size: 1rem;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+}
+
+nav button:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+main {
+  padding: 1rem;
+}
+
+footer {
+  /* Match the footer to the header styling */
+  background-color: var(--accent);
+  color: var(--text-dark);
+  padding: 1rem;
+  text-align: center;
+  border-top: none;
+}
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* Tabs page styles */
+.tabs-editor .tab-editor {
+  border: 1px solid #ccc;
+  padding: 0.75rem;
+  margin-bottom: 0.75rem;
+  border-radius: 4px;
+}
+
+.tabs-editor input,
+.tabs-editor textarea {
+  width: 100%;
+  margin-bottom: 0.5rem;
+  padding: 0.5rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.tabs-editor textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.tabs-editor button {
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+  margin-right: 0.5rem;
+  border: none;
+  border-radius: 4px;
+  background: var(--accent);
+  color: #fff;
+}
+
+.tabs-editor button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.output-section textarea {
+  width: 100%;
+  min-height: 200px;
+  padding: 0.5rem;
+  font-family: monospace;
+  font-size: 0.8rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.output-section button {
+  margin-top: 0.5rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+  border: none;
+  border-radius: 4px;
+  background: var(--accent);
+  color: #fff;
+}
+
+/* Escape room puzzle grid styles */
+.puzzle-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+  margin-top: 1rem;
+}
+.puzzle-item {
+  width: 120px;
+  height: 120px;
+  border: 2px solid var(--text-light);
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+.puzzle-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.puzzle-item.solved::after {
+  content: '\\2713';
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 24px;
+  height: 24px;
+  background: var(--accent);
+  color: var(--text-dark);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  font-weight: bold;
+}
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+.modal-content {
+  background: var(--background-light);
+  color: var(--text-light);
+  padding: 1rem;
+  border-radius: 8px;
+  max-width: 400px;
+  width: 90%;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}

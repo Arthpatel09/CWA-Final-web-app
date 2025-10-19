@@ -1,0 +1,36 @@
+@'
+# --- Node / Next.js ---
+node_modules/
+.next/
+.out/
+dist/
+coverage/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# --- Env / Secrets ---
+.env
+.env.*.local
+
+# --- OS / Editor ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# --- Prisma / DB ---
+prisma/dev.db
+prisma/dev.db-journal
+prisma/*.sqlite
+prisma/*.db
+prisma/*.db-journal
+**/.cache/prisma/
+**/prisma/node_modules/
+**/@prisma/engines/**
+
+# --- Tests / Temp ---
+.tmp/
+*.tmp
+'@ | Out-File -Encoding utf8 .gitignore
